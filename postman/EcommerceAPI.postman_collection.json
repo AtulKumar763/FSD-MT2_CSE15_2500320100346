@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "E-Commerce Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "productId", "value": "" },
+    { "key": "orderId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        { "name": "Add product", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/products", "body": { "mode": "raw", "raw": "{\n  \"productName\": \"Wireless Mouse\",\n  \"category\": \"Electronics\",\n  \"price\": 799,\n  \"stock\": 50,\n  \"description\": \"2.4GHz wireless mouse\"\n}" } } },
+        { "name": "Add product - invalid price (400)", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/products", "body": { "mode": "raw", "raw": "{\n  \"productName\": \"Bad\",\n  \"category\": \"Test\",\n  \"price\": 0,\n  \"stock\": 5\n}" } } },
+        { "name": "Get all products", "request": { "method": "GET", "url": "{{baseUrl}}/api/products" } },
+        { "name": "Get product by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/products/{{productId}}" } },
+        { "name": "Update product", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/products/{{productId}}", "body": { "mode": "raw", "raw": "{\n  \"price\": 899,\n  \"stock\": 60\n}" } } },
+        { "name": "Delete product", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/products/{{productId}}" } }
+      ]
+    },
+    {
+      "name": "Cart",
+      "item": [
+        { "name": "Add to cart", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/cart", "body": { "mode": "raw", "raw": "{\n  \"userName\": \"rahul\",\n  \"productId\": \"{{productId}}\",\n  \"quantity\": 2\n}" } } },
+        { "name": "Get cart", "request": { "method": "GET", "url": "{{baseUrl}}/api/cart/rahul" } },
+        { "name": "Update cart item quantity", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/cart/rahul/items/{{productId}}", "body": { "mode": "raw", "raw": "{ \"quantity\": 3 }" } } },
+        { "name": "Remove item from cart", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/cart/rahul/items/{{productId}}" } },
+        { "name": "Clear cart", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/cart/rahul" } }
+      ]
+    },
+    {
+      "name": "Orders",
+      "item": [
+        { "name": "Place order", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/orders", "body": { "mode": "raw", "raw": "{\n  \"userName\": \"rahul\",\n  \"products\": [\n    { \"productId\": \"{{productId}}\", \"quantity\": 2 }\n  ]\n}" } } },
+        { "name": "Get all orders", "request": { "method": "GET", "url": "{{baseUrl}}/api/orders" } },
+        { "name": "Get order by ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/orders/{{orderId}}" } },
+        { "name": "Update order status - Shipped", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/orders/{{orderId}}/status", "body": { "mode": "raw", "raw": "{ \"orderStatus\": \"Shipped\" }" } } },
+        { "name": "Update order status - Delivered", "request": { "method": "PUT", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/api/orders/{{orderId}}/status", "body": { "mode": "raw", "raw": "{ \"orderStatus\": \"Delivered\" }" } } }
+      ]
+    }
+  ]
+}
