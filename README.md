@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # E-Commerce Management System (Node.js + Express + MongoDB)
 
 Course: FSD-MT2 | Section: CSE15 | Roll No: 2500320100346
@@ -59,3 +60,6 @@ atomically (rolled back on failure); default status `Placed`; status moves forwa
 ## Testing with Postman
 Import `postman/EcommerceAPI.postman_collection.json`, create a product first, then paste
 its `_id` into the collection variable `productId` (and the order `_id` into `orderId`).
+=======
+# FSD-MT2_CSE15_2500320100346
+>>>>>>> daffd8c7b616cb9f5844b0365e8a7d557b8da261
